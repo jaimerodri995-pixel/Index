@@ -1,0 +1,218 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .inf { font-family: 'Nunito', sans-serif; background: linear-gradient(160deg, #0a1628 0%, #0d2244 40%, #1a3a6b 100%); padding-bottom: 36px; color: #fff; }
+  .hdr { background: linear-gradient(135deg, #c8a400 0%, #f5c800 50%, #e6b800 100%); padding: 24px 20px 18px; text-align: center; position: relative; overflow: hidden; }
+  .hdr::before { content:''; position:absolute; top:-30px; left:-30px; width:110px; height:110px; border-radius:50%; background:rgba(255,255,255,0.12); }
+  .hdr::after { content:''; position:absolute; bottom:-40px; right:-20px; width:140px; height:140px; border-radius:50%; background:rgba(255,255,255,0.08); }
+  .badge { display:inline-block; background:rgba(10,22,40,0.85); color:#f5c800; font-size:10px; font-weight:800; letter-spacing:3px; padding:4px 14px; border-radius:20px; margin-bottom:8px; text-transform:uppercase; }
+  .hdr h1 { font-size:24px; font-weight:900; color:#0a1628; line-height:1.2; position:relative; z-index:1; }
+  .hdr p { font-size:12px; color:rgba(10,22,40,0.72); margin-top:5px; font-weight:600; position:relative; z-index:1; }
+  .strip { height:5px; background:linear-gradient(90deg,#f5c800,#fff,#f5c800,#fff,#f5c800); }
+
+  .hours-row { display:flex; gap:10px; margin:18px 14px 0; }
+  .h-card { flex:1; border-radius:14px; padding:13px 12px; text-align:center; }
+  .h-card.lic { background:rgba(79,195,247,0.15); border:1.5px solid rgba(79,195,247,0.4); }
+  .h-card.tec { background:rgba(129,199,132,0.15); border:1.5px solid rgba(129,199,132,0.4); }
+  .h-card.virt { background:rgba(206,147,216,0.15); border:1.5px solid rgba(206,147,216,0.4); }
+  .h-num { font-size:26px; font-weight:900; line-height:1; }
+  .h-card.lic .h-num { color:#4fc3f7; }
+  .h-card.tec .h-num { color:#81c784; }
+  .h-card.virt .h-num { color:#ce93d8; }
+  .h-label { font-size:10px; font-weight:700; color:rgba(255,255,255,0.7); margin-top:3px; line-height:1.35; }
+
+  .def-box { margin:16px 14px 0; background:rgba(245,200,0,0.08); border:1.5px solid rgba(245,200,0,0.3); border-radius:14px; padding:14px 16px; }
+  .def-box p { font-size:12px; color:rgba(255,255,255,0.8); line-height:1.6; font-weight:600; }
+  .def-box strong { color:#f5c800; }
+
+  .sec-title { display:flex; align-items:center; gap:8px; font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#f5c800; margin:18px 14px 12px; }
+  .sec-icon { width:26px; height:26px; border-radius:7px; background:#f5c800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+
+  .steps { margin:0 14px; }
+  .step { display:flex; gap:12px; margin-bottom:8px; }
+  .sleft { display:flex; flex-direction:column; align-items:center; flex-shrink:0; }
+  .snum { width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:900; color:#0a1628; flex-shrink:0; position:relative; z-index:1; }
+  .sline { width:2px; flex:1; min-height:10px; margin-top:3px; opacity:0.25; background:#f5c800; }
+  .sbody { flex:1; border-radius:12px; padding:11px 13px; border-left:3px solid transparent; margin-bottom:8px; background:rgba(255,255,255,0.07); }
+  .stitle { font-size:13px; font-weight:800; color:#fff; line-height:1.2; margin-bottom:4px; }
+  .sdesc { font-size:11.5px; color:rgba(255,255,255,0.75); line-height:1.5; font-weight:600; }
+  .stip { margin-top:7px; background:rgba(245,200,0,0.1); border-left:3px solid #f5c800; border-radius:0 7px 7px 0; padding:5px 9px; font-size:11px; color:#f5c800; font-weight:700; line-height:1.4; }
+  .salert { margin-top:7px; background:rgba(255,80,80,0.1); border-left:3px solid #ff6060; border-radius:0 7px 7px 0; padding:5px 9px; font-size:11px; color:#ff9999; font-weight:700; line-height:1.4; }
+
+  .c1{background:#f5c800;} .c2{background:#4fc3f7;} .c3{background:#81c784;}
+  .c4{background:#ffb74d;} .c5{background:#ce93d8;} .c6{background:#f48fb1;}
+  .c7{background:#80cbc4;} .c8{background:#a5d6a7;} .c9{background:#fff176;}
+  .c10{background:#ef9a9a;}
+  .b1{border-left-color:#f5c800;} .b2{border-left-color:#4fc3f7;} .b3{border-left-color:#81c784;}
+  .b4{border-left-color:#ffb74d;} .b5{border-left-color:#ce93d8;} .b6{border-left-color:#f48fb1;}
+  .b7{border-left-color:#80cbc4;} .b8{border-left-color:#a5d6a7;} .b9{border-left-color:#fff176;}
+  .b10{border-left-color:#ef9a9a;}
+
+  .warn-box { margin:16px 14px 0; border-radius:13px; overflow:hidden; }
+  .warn-hdr { background:linear-gradient(135deg,#b71c1c,#e53935); padding:9px 14px; font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#fff; display:flex; align-items:center; gap:7px; }
+  .warn-body { background:rgba(183,28,28,0.1); border:1.5px solid rgba(183,28,28,0.35); border-top:none; border-radius:0 0 13px 13px; padding:12px 14px; display:grid; grid-template-columns:1fr; gap:7px; }
+  .wi { font-size:11.5px; color:rgba(255,255,255,0.85); font-weight:700; display:flex; align-items:flex-start; gap:7px; line-height:1.4; }
+  .wdot { display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; background:#e53935; border-radius:50%; font-size:9px; font-weight:900; flex-shrink:0; margin-top:1px; }
+
+  .loc-box { margin:14px 14px 0; display:flex; gap:12px; align-items:center; background:rgba(255,255,255,0.06); border:1.5px solid rgba(255,255,255,0.15); border-radius:13px; padding:13px 14px; }
+  .loc-icon { width:42px; height:42px; background:#f5c800; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .loc-text h4 { font-size:13px; font-weight:800; color:#f5c800; margin-bottom:3px; }
+  .loc-text p { font-size:11.5px; color:rgba(255,255,255,0.75); font-weight:600; line-height:1.4; }
+
+  .footer { margin:14px 14px 0; text-align:center; }
+  .done-badge { display:inline-flex; align-items:center; gap:7px; background:linear-gradient(135deg,#2e7d32,#388e3c); border-radius:25px; padding:10px 20px; font-size:12px; font-weight:800; color:#fff; }
+  .source { margin-top:10px; font-size:10.5px; color:rgba(255,255,255,0.45); font-weight:600; }
+</style>
+
+<div class="inf">
+  <div class="hdr">
+    <div class="badge">UTEC · Instructivo Académico 2026</div>
+    <h1>Servicio Social Estudiantil</h1>
+    <p>Decanato de Estudiantes · Guía oficial paso a paso</p>
+  </div>
+  <div class="strip"></div>
+
+  <div class="def-box">
+    <p>Actividades realizadas <strong>sin fines de lucro</strong> en beneficio de la población menos favorecida, en comunidades o instituciones de servicio público, desempeñando trabajo <strong>no remunerado</strong> relacionado con tu carrera. Es <strong>requisito indispensable para obtener la carta de egresado</strong> e iniciar el proceso de graduación.</p>
+  </div>
+
+  <div class="hours-row">
+    <div class="h-card lic">
+      <div class="h-num">500</div>
+      <div class="h-label">horas<br>Licenciaturas, Arq. e Ing.</div>
+    </div>
+    <div class="h-card tec">
+      <div class="h-num">250</div>
+      <div class="h-label">horas<br>Carreras técnicas</div>
+    </div>
+    <div class="h-card virt">
+      <div class="h-num">🌐</div>
+      <div class="h-label">Virtual / exterior:<br>apoyo docente u ONG</div>
+    </div>
+  </div>
+
+  <div class="sec-title">
+    <div class="sec-icon">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" fill="#0a1628"/><rect x="9" y="2" width="5" height="5" rx="1" fill="#0a1628"/><rect x="2" y="9" width="5" height="5" rx="1" fill="#0a1628"/><rect x="9" y="9" width="5" height="5" rx="1" fill="#0a1628"/></svg>
+    </div>
+    10 pasos oficiales del proceso
+  </div>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="sleft"><div class="snum c1">1</div><div class="sline"></div></div>
+      <div class="sbody b1">
+        <div class="stitle">Presentarse en la Unidad de Servicio Social</div>
+        <div class="sdesc">Dirígete al Decanato de Estudiantes, edificio Gabriela Mistral, 2.ª planta. Es tu primer contacto oficial con el proceso.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="sleft"><div class="snum c2">2</div><div class="sline"></div></div>
+      <div class="sbody b2">
+        <div class="stitle">Inscribirse en la conferencia de horas sociales</div>
+        <div class="sdesc">Debes inscribirte formalmente en la conferencia informativa que organiza la Unidad de Servicio Social.</div>
+        <div class="stip">💡 Consulta fechas disponibles al momento de presentarte en la unidad.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="sleft"><div class="snum c3">3</div><div class="sline"></div></div>
+      <div class="sbody b3">
+        <div class="stitle">Asistir a la conferencia de horas sociales</div>
+        <div class="sdesc">Asiste puntualmente en la fecha señalada. En esta conferencia recibirás orientación oficial sobre el proceso y los proyectos disponibles.</div>
+        <div class="salert">⚠️ La asistencia es obligatoria. No puedes continuar el proceso sin haberla completado.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="sleft"><div class="snum c4">4</div><div class="sline"></div></div>
+      <div class="sbody b4">
+        <div class="stitle">Elegir o proponer proyectos de horas sociales</div>
+        <div class="sdesc">En la Unidad de Servicio Social podrás elegir entre los proyectos disponibles o proponer uno propio, siempre que esté en comunidades o instituciones sin fines de lucro.</div>
+        <div class="stip">💡 El proyecto debe ser relacionado con tu carrera profesional.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="sleft"><div class="snum c5">5</div><div class="sline"></div></div>
+      <div class="sbody b5">
+        <div class="stitle">Solicitar carta de autorización</div>
+        <div class="sdesc">Pide en la Unidad de Servicio Social la carta oficial de autorización para realizar las horas en el proyecto seleccionado.</div>
+        <div class="stip">💡 La carta se entrega en un plazo de una semana. Planifica con tiempo.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="sleft"><div class="snum c6">6</div><div class="sline"></div></div>
+      <div class="sbody b6">
+        <div class="stitle">Presentar la carta en la institución</div>
+        <div class="sdesc">Entrega la carta oficial de la UTEC en la empresa o institución donde realizarás el servicio social. Este documento te acredita como estudiante autorizado.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="sleft"><div class="snum c7">7</div><div class="sline"></div></div>
+      <div class="sbody b7">
+        <div class="stitle">Realizar el servicio social</div>
+        <div class="sdesc">Ejecuta todas las actividades del proyecto según lo acordado, hasta completar las horas requeridas según tu modalidad de carrera (500 o 250 horas).</div>
+        <div class="salert">⚠️ No se aceptan donaciones ni ningún otro medio a cambio del servicio. Solo cuentan las horas realmente realizadas.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="sleft"><div class="snum c8">8</div><div class="sline"></div></div>
+      <div class="sbody b8">
+        <div class="stitle">Verificar horas registradas en el portal</div>
+        <div class="sdesc">Ingresa a <strong style="color:#a5d6a7">portal.utec.edu.sv</strong> y confirma que tus horas sociales estén correctamente registradas en el sistema.</div>
+        <div class="stip">💡 Verifica periódicamente durante el proceso, no solo al final.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="sleft"><div class="snum c9">9</div><div class="sline"></div></div>
+      <div class="sbody b9">
+        <div class="stitle">Solicitar constancia de horas sociales</div>
+        <div class="sdesc">Pide la constancia oficial en la Unidad de Servicio Social o a través del Portal Educativo en la opción <em>Trámites Académicos</em>.</div>
+        <div class="salert">⚠️ No esperes hasta egresar para realizar este trámite. Hazlo con anticipación.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="sleft"><div class="snum c10">10</div></div>
+      <div class="sbody b10">
+        <div class="stitle">Entregar certificación en Administración Académica</div>
+        <div class="sdesc">Entrega la certificación de horas sociales realizadas en el <strong style="color:#ef9a9a">Archivo de Administración Académica</strong>. Con esto cierras oficialmente tu expediente de servicio social.</div>
+        <div class="stip">💡 Este paso es indispensable para poder optar a tu carta de egresado y proceso de graduación.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="warn-box">
+    <div class="warn-hdr">⚠️ Alertas importantes</div>
+    <div class="warn-body">
+      <div class="wi"><span class="wdot">!</span>No inicies el servicio social sin contar con la carta de autorización de la UTEC.</div>
+      <div class="wi"><span class="wdot">!</span>Está prohibido realizar donaciones (materiales o en efectivo) a cambio del servicio social. Implica sanciones.</div>
+      <div class="wi"><span class="wdot">!</span>Estudiantes que aprueban todas las materias sin haber hecho servicio social no pueden obtener la carta de egresado.</div>
+      <div class="wi"><span class="wdot">!</span>La única forma válida de obtener la constancia es realizando las horas efectivamente.</div>
+    </div>
+  </div>
+
+  <div class="loc-box">
+    <div class="loc-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z" fill="#0a1628"/></svg>
+    </div>
+    <div class="loc-text">
+      <h4>Unidad de Servicio Social · Decanato de Estudiantes</h4>
+      <p>Edificio Gabriela Mistral, 2.ª planta, Campus UTEC.<br>Consulta proyectos disponibles y obtén detalles del proceso.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="done-badge">✓ Servicio social completo = Carta de egresado garantizada</div>
+    <div class="source">Fuente: Instructivo Académico UTEC 2026 · portal.utec.edu.sv</div>
+  </div>
+</div>
